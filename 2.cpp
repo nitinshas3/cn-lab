@@ -2,55 +2,39 @@
 using namespace std;
 
 int main() {
-    string msg;
-    int size;
+    int n;
+    cout << "Enter number of frames: ";
+    cin >> n;
 
-    cout << "Enter the message to be transmitted: ";
-    getline(cin, msg);
+    vector<pair<int, string>> frames(n);
 
-    cout << "Enter the frame chunk size: ";
-    cin >> size;
-
-    vector<pair<int, string>> frames;
-
-    
-    for (int i = 0; i < msg.length(); i += size)
-        frames.push_back({i / size, msg.substr(i, size)});
+    cout << "Enter frames:\n";
+    for (int i = 0; i < n; i++) {
+        cin >> frames[i].second;
+        frames[i].first = i + 1;
+    }
 
    
     srand(time(0));
-    for (int i = 0; i < frames.size(); i++) {
-        int j = rand() % frames.size();
-        swap(frames[i], frames[j]);
-    }
+    for (int i = 0; i < n; i++)
+        swap(frames[i], frames[rand() % n]);
 
-    cout << "\n--- Frames Received Out of Order at Receiver ---\n";
-    cout << "Seq No\tData\n";
-
+    cout << "\nFrames received out of order:\n";
     for (auto f : frames)
         cout << f.first << "\t" << f.second << endl;
 
-   
-    for (int i = 0; i < frames.size(); i++) {
-        for (int j = 0; j < frames.size() - i - 1; j++) {
-            if (frames[j].first > frames[j + 1].first)
-                swap(frames[j], frames[j + 1]);
-        }
-    }
+    for (int i = 0; i < n; i++)
+        for (int j = 0; j < n-i-1; j++)
+            if (frames[j].first > frames[j+1].first)
+                swap(frames[j], frames[j+1]);
 
-    cout << "\n--- Frames After Applying Sorting Technique ---\n";
-    cout << "Seq No\tData\n";
-
+    cout << "\nFrames after sorting:\n";
     for (auto f : frames)
         cout << f.first << "\t" << f.second << endl;
 
-   
-    cout << "\nReconstructed Message: ";
-
+    cout << "\nReconstructed message: ";
     for (auto f : frames)
-        cout << f.second;
-
-    cout << endl;
+        cout << f.second << " ";
 
     return 0;
 }

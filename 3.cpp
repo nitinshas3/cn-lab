@@ -10,7 +10,7 @@ int main() {
 
     string temp = data + "0000000000000000";
 
-    // Modulo-2 Division
+    
     for (int i = 0; i <= temp.size() - 17; i++) {
         if (temp[i] == '1') {
             for (int j = 0; j < 17; j++)
@@ -33,7 +33,7 @@ int main() {
 
     temp = received;
 
-    // Check received codeword
+   
     for (int i = 0; i <= temp.size() - 17; i++) {
         if (temp[i] == '1') {
             for (int j = 0; j < 17; j++)

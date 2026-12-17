@@ -26,7 +26,7 @@ int main() {
     vector<int> dist(V, INT_MAX);
     dist[src] = 0;
 
-    // Relax edges V-1 times
+ 
     for (int i = 0; i < V-1; i++) {
         for (int u = 0; u < V; u++) {
             for (auto p : adj[u]) {
@@ -38,7 +38,7 @@ int main() {
         }
     }
 
-    // Check negative cycle
+    
     for (int u = 0; u < V; u++) {
         for (auto p : adj[u]) {
             int v = p.first, w = p.second;

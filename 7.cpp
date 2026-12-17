@@ -40,7 +40,7 @@ int main() {
 
     vector<long long> cipher;
 
-    // Encryption
+    
     cout << "Encoded message: ";
     for (char c : msg) {
         long long x = power((unsigned char)c, e, n);
@@ -48,7 +48,7 @@ int main() {
         cout << x << " ";
     }
 
-    // Decryption
+   
     for (long long x : cipher)
         decoded += (char)power(x, d, n);
 
