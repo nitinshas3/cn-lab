@@ -48,8 +48,8 @@ int main() {
         cout << "\nAverage queue size: " << avg;
         cout << "\nCurrent queue size: " << queue << endl;
 
-        if (queue > 0)
-            queue--;
+        // Transmit one packet only when queue is non-empty
+        // (Add transmission separately if required)
     }
 
     return 0;
