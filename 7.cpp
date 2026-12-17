@@ -1,7 +1,6 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Modular exponentiation
 long long power(long long b, long long e, long long n) {
     long long res = 1;
     while (e > 0) {
@@ -14,39 +13,46 @@ long long power(long long b, long long e, long long n) {
 }
 
 int main() {
-    long long p, q, n, phi, e = 2, d = 2, msg;
+    long long p, q, n, phi, e = 2, d = 2;
 
-    cout << "----- RSA ENCRYPTION AND DECRYPTION -----\n";
-
-    cout << "Enter first prime number (p): ";
+    cout << "Enter first prime number: ";
     cin >> p;
 
-    cout << "Enter second prime number (q): ";
+    cout << "Enter second prime number: ";
     cin >> q;
 
     n = p * q;
     phi = (p - 1) * (q - 1);
 
-    // Find public key
     while (gcd(e, phi) != 1)
         e++;
 
-    // Find private key
     while ((d * e) % phi != 1)
         d++;
 
-    cout << "Public Key  (e, n): (" << e << ", " << n << ")\n";
-    cout << "Private Key (d, n): (" << d << ", " << n << ")\n";
+    cout << "Public Key: (" << e << ", " << n << ")\n";
+    cout << "Private Key: (" << d << ", " << n << ")\n";
 
-    cout << "Enter message as a number: ";
-    cin >> msg;
+    string msg, decoded = "";
+    cout << "Enter message: ";
+    cin.ignore();
+    getline(cin, msg);
 
-    long long cipher = power(msg, e, n);
-    long long decrypted = power(cipher, d, n);
+    vector<long long> cipher;
 
-    cout << "Original message: " << msg << endl;
-    cout << "Encrypted message: " << cipher << endl;
-    cout << "Decrypted message: " << decrypted << endl;
+    // Encryption
+    cout << "Encoded message: ";
+    for (char c : msg) {
+        long long x = power((unsigned char)c, e, n);
+        cipher.push_back(x);
+        cout << x << " ";
+    }
+
+    // Decryption
+    for (long long x : cipher)
+        decoded += (char)power(x, d, n);
+
+    cout << "\nDecoded message: " << decoded << endl;
 
     return 0;
 }
